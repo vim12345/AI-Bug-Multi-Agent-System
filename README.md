@@ -67,7 +67,7 @@ ai_bug_multiagent/
 ### 1. Clone the repository
 
 ```
-git clone <your-repo-link>
+git clone https://github.com/vim12345/AI-Bug-Multi-Agent-System.git
 cd ai_bug_multiagent
 ```
 
@@ -203,6 +203,7 @@ The demo showcases:
 
 ---
 
-## 🏁 Conclusion
 
-This system demonstrates a robust approach to automated debugging using multi-agent coordination, suitable for real-world engineering workflows.
+## 👨‍💻 Author
+
+Vimal Kumar
