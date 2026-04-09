@@ -1,0 +1,44 @@
+{
+    "bug_summary": {
+        "title": "API crashes on null input",
+        "description": "POST /predict fails when input is null",
+        "expected": "Return validation error",
+        "actual": "Server crashes with 500",
+        "environment": "Python 3.10"
+    },
+    "evidence": {
+        "error_message": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'",
+        "stack_trace_excerpt": "File \"app.py\", line 45",
+        "source": "logs.txt",
+        "analysis": "Detected NoneType used in arithmetic operation"
+    },
+    "repro_steps": [
+        "Run python outputs/repro_test.py"
+    ],
+    "repro_artifact": "outputs/repro_test.py",
+    "root_cause": "NoneType used in arithmetic without validation (confirmed by logs and repro failure)",
+    "patch_plan": {
+        "file": "app.py",
+        "change": "Add null check before computation",
+        "patch_code": "if x is None: raise ValueError('Input cannot be None')"
+    },
+    "validation_plan": [
+        "Test null input \u2192 expect ValueError",
+        "Test valid integer input \u2192 expect correct result",
+        "Test edge cases (empty input, invalid types)"
+    ],
+    "confidence_score": 0.93,
+    "open_questions": [
+        "Should None be allowed or defaulted?",
+        "Should API return HTTP 400 instead of exception?"
+    ],
+    "review": {
+        "approved": true,
+        "issues": [],
+        "suggestions": [
+            "Add type hints",
+            "Add schema validation (e.g., Pydantic)",
+            "Improve API error handling"
+        ]
+    }
+}

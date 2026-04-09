@@ -1,0 +1,19 @@
+2026-04-09 11:58:34,682 - INFO - Starting main execution
+2026-04-09 11:58:34,682 - INFO - Starting workflow
+2026-04-09 11:58:34,682 - INFO - Triage Agent completed
+2026-04-09 11:58:34,682 - INFO - Log Analyst completed
+2026-04-09 11:58:34,683 - INFO - Reproduction Agent completed
+2026-04-09 11:58:34,683 - INFO - Running script: outputs/repro_test.py
+2026-04-09 11:58:34,761 - INFO - Execution stderr: Traceback (most recent call last):
+  File "C:\Users\vk269\Downloads\ai_bug_multiagent\outputs\repro_test.py", line 7, in <module>
+    predict(x)
+  File "C:\Users\vk269\Downloads\ai_bug_multiagent\outputs\repro_test.py", line 3, in predict
+    return x + 10
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
+
+2026-04-09 11:58:34,761 - INFO - Execution tool completed
+2026-04-09 11:58:34,761 - INFO - Fix Planner completed
+2026-04-09 11:58:34,762 - INFO - Reviewer Agent completed
+2026-04-09 11:58:34,762 - INFO - Workflow finished
+2026-04-09 11:58:34,762 - INFO - Execution finished
+2026-04-09 11:58:34,763 - INFO - Result saved to outputs/result.json

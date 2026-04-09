@@ -1,0 +1,7 @@
+{
+  "title": "API crashes on null input",
+  "description": "POST /predict fails when input is null",
+  "expected": "Return validation error",
+  "actual": "Server crashes with 500",
+  "environment": "Python 3.10"
+}
